@@ -1,0 +1,27 @@
+# Latif Al-Khawaga Transport Services (لطيف الخواجة لخدمات النقل)
+
+## About
+Latif Al-Khawaga is a leading transport and supply company in Egypt, specializing in raw materials and quarry materials transportation for major national and industrial projects.
+
+## Services
+- Daily transport rate pricing for raw and quarry materials in the Egyptian market
+- Heavy truck transport services
+- Material supply for national and industrial projects
+- Fleet partnership program for professional truck drivers and fleet owners
+
+## Key Information
+- Location: Egypt (operates nationwide)
+- Language: Arabic
+- Phone: +201271910210
+- Operating Hours: 24/7
+- Social Media: Facebook (https://www.facebook.com/profile.php?id=61579335845848)
+
+## Website Structure
+- Homepage (/ar): Live transport rate table, company info, FAQ
+- Join Fleet (/ar/join): Application form for drivers and fleet owners to join
+
+## Materials & Routes
+The company provides real-time pricing per ton (including VAT) for various raw materials across multiple routes in Egypt. Prices are updated continuously.
+
+## Fleet Partnership
+Professional drivers and heavy truck owners can apply to join the fleet through the website. Benefits include competitive pay, stable work contracts, 24/7 technical support, and insurance coverage.

@@ -54,7 +54,7 @@ export default function HeroSection() {
           src="/images/hero-bg.png"
           alt="Hero Background"
           fill
-          className="object-cover object-top opacity-[0.08] mix-blend-luminosity scale-90"
+          className="object-cover object-center sm:object-top opacity-[0.08] mix-blend-luminosity scale-100 sm:scale-90"
           priority
         />
       </div>
@@ -92,7 +92,7 @@ export default function HeroSection() {
         </div>
 
         {/* Title */}
-        <h1 className="text-3xl sm:text-4xl lg:text-[52px] font-black text-center leading-[97px] mb-0">
+        <h1 className="text-3xl sm:text-4xl lg:text-[52px] font-black text-center leading-tight sm:leading-[97px] mb-0">
           <span className="text-[#0f172a]">أسعار النقل</span>{" "}
           <span className="text-[#1a5fa8]">اليومية</span>
         </h1>
@@ -105,21 +105,21 @@ export default function HeroSection() {
         </div>
 
         {/* Stats bar */}
-        <div className="bg-[#1a5fa8] border border-[#f1f5f9] rounded-3xl p-8 sm:p-[50px] w-full max-w-[851px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)]">
-          <div className="flex justify-between gap-4">
+        <div className="bg-[#1a5fa8] border border-[#f1f5f9] rounded-3xl p-4 sm:p-8 lg:p-[50px] w-full max-w-[851px] shadow-[0px_1px_2px_rgba(0,0,0,0.05)]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {stats.map((stat, index) => (
               <div
                 key={index}
-                className="bg-white/10 border border-white/20 backdrop-blur-[2px] rounded-2xl p-6 text-center flex-1 max-w-[230px]"
+                className="bg-white/10 border border-white/20 backdrop-blur-[2px] rounded-2xl p-6 text-center last:col-span-2 sm:last:col-span-1"
               >
-                <div className="flex items-center gap-3 mb-2">
+                <div className="flex items-center justify-center gap-3 mb-2">
                   <stat.icon size={18} className="text-[#93c5fd]" />
                   <span className="text-[#dbeafe] text-xs font-bold">
                     {stat.label}
                   </span>
                 </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-white text-4xl font-black leading-[67px]">
+                <div className="flex items-baseline justify-center gap-1">
+                  <span className="text-white text-4xl font-black leading-tight">
                     {stat.value} {stat.sublabel}
                   </span>
                 </div>
