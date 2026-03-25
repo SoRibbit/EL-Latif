@@ -15,7 +15,17 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
+import { signOut } from "next-auth/react";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
 
 const navItems = [
   { href: "/admin", icon: LayoutDashboard, labelKey: "dashboard" },
@@ -34,6 +44,8 @@ export default function AdminLayout({
   const pathname = usePathname();
   const t = useTranslations("admin");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showLogout, setShowLogout] = useState(false);
+  const tc = useTranslations("common");
 
   if (pathname.includes("/login")) {
     return <>{children}</>;
@@ -99,9 +111,7 @@ export default function AdminLayout({
         <div className="absolute bottom-0 start-0 end-0 p-3">
           <button
             className="flex items-center gap-3 px-4 py-3 rounded-lg text-white/70 hover:bg-white/10 hover:text-white w-full transition-colors"
-            onClick={() => {
-              window.location.href = "/api/auth/signout";
-            }}
+            onClick={() => setShowLogout(true)}
           >
             <LogOut size={20} />
             <span>{t("logout")}</span>
@@ -113,6 +123,27 @@ export default function AdminLayout({
       <main className="flex-1 bg-[#f8fafc] min-h-screen">
         <div className="px-4 pb-4 pt-18 sm:px-6 sm:pb-6 lg:px-8 lg:pb-8 lg:pt-8">{children}</div>
       </main>
+
+      {/* Logout confirmation dialog */}
+      <Dialog open={showLogout} onOpenChange={setShowLogout}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t("logout")}</DialogTitle>
+            <DialogDescription>{t("logoutConfirm")}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">{tc("cancel")}</Button>
+            </DialogClose>
+            <Button
+              variant="destructive"
+              onClick={() => signOut({ callbackUrl: "/ar/admin/login" })}
+            >
+              {tc("confirm")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

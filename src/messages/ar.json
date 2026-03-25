@@ -100,6 +100,7 @@
     "loginButton": "دخول",
     "registerButton": "إنشاء حساب",
     "logout": "تسجيل الخروج",
+    "logoutConfirm": "هل أنت متأكد من تسجيل الخروج؟",
     "addMaterial": "إضافة مادة",
     "addRate": "إضافة تعريفة",
     "addFaq": "إضافة سؤال",
