@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import TransportRate from "@/models/TransportRate";
 import { rateSchema } from "@/lib/validations/rate";
+import { computeTrend } from "@/lib/rates";
 import { auth } from "@/lib/auth";
 
 export async function PUT(
@@ -33,21 +34,14 @@ export async function PUT(
       );
     }
 
-    // Auto-calculate trend when price changes
+    // Auto-calculate trend when price changes (shared with the MCP importer)
     const updateData: Record<string, unknown> = { ...parsed.data };
-    const newPrice = parsed.data.pricePerTon;
-    const oldPrice = existing.pricePerTon;
-
-    if (newPrice !== oldPrice) {
-      updateData.previousPrice = oldPrice;
-      const pct = Math.abs(((newPrice - oldPrice) / oldPrice) * 100).toFixed(0) + "%";
-      updateData.trend = {
-        type: newPrice > oldPrice ? "up" : "down",
-        percentage: pct,
-      };
-    } else {
-      updateData.trend = { type: "stable" };
-    }
+    const { previousPrice, trend } = computeTrend(
+      existing.pricePerTon,
+      parsed.data.pricePerTon
+    );
+    if (previousPrice !== undefined) updateData.previousPrice = previousPrice;
+    updateData.trend = trend;
 
     const rate = await TransportRate.findByIdAndUpdate(id, updateData, {
       new: true,

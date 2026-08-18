@@ -14,7 +14,7 @@ interface LastUpdatedBadgeProps {
 }
 
 export default function LastUpdatedBadge({ date, className, size = "md" }: LastUpdatedBadgeProps) {
-  const [lastUpdated, setLastUpdated] = useState<string | null>(date ?? null);
+  const [fetched, setFetched] = useState<string | null>(null);
   const [timeAgo, setTimeAgo] = useState("");
 
   // Fetch from API if no date prop provided
@@ -22,14 +22,12 @@ export default function LastUpdatedBadge({ date, className, size = "md" }: LastU
     if (date !== undefined) return;
     fetch("/api/rates")
       .then((r) => r.json())
-      .then((data) => setLastUpdated(data.lastUpdated ?? null))
+      .then((data) => setFetched(data.lastUpdated ?? null))
       .catch(() => {});
   }, [date]);
 
-  // Update date prop when it changes
-  useEffect(() => {
-    if (date !== undefined) setLastUpdated(date);
-  }, [date]);
+  // Prefer the prop when provided; otherwise fall back to the fetched value.
+  const lastUpdated = date !== undefined ? date : fetched;
 
   useEffect(() => {
     if (!lastUpdated) return;
